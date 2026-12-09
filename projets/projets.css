@@ -1,0 +1,511 @@
+/* EREZI STUDIO — pages de projets : styles partagés. */
+:root
+{
+  --bg: #0a0e1a;
+  --bg-soft: #060912;
+  --panel: #0d1322;
+  --ink: #f4f1ec;
+  --muted: #c5c7ce;
+  --subtle: #9298a5;
+  --line: rgba(244, 241, 236, .14);
+  --accent: #9b1d20;
+  --accent-hover: #c0282b;
+  --sans: "DM Sans", Arial, sans-serif;
+  --display: "Manrope", "DM Sans", Arial, sans-serif;
+  --wrap: 1120px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+*
+{
+  box-sizing: border-box;
+}
+html
+{
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body
+{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+img
+{
+  display: block;
+  max-width: 100%;
+}
+a
+{
+  color: inherit;
+}
+:focus-visible
+{
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
+.wrap
+{
+  width: calc(100% - var(--gutter) * 2);
+  max-width: var(--wrap);
+  margin-inline: auto;
+}
+.skip-link
+{
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: #fff;
+  color: #111;
+}
+.skip-link:focus
+{
+  top: 12px;
+}
+.project-header
+{
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 14, 26, .94);
+}
+.project-nav
+{
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.project-brand img
+{
+  width: 136px;
+  height: auto;
+}
+.back-link
+{
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .82rem;
+  transition: color .2s ease;
+}
+.back-link:hover
+{
+  color: #fff;
+}
+.project-hero
+{
+  padding: clamp(74px, 11vw, 132px) 0 76px;
+  background: radial-gradient(circle at 85% 20%, rgba(155, 29, 32, .12), transparent 35%), var(--bg-soft);
+}
+.project-kicker
+{
+  margin: 0 0 20px;
+  color: #db908a;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.project-hero h1
+{
+  max-width: 900px;
+  margin: 0;
+  font: 750 clamp(2.8rem, 7vw, 6.2rem)/.98 var(--display);
+  letter-spacing: -.065em;
+}
+.project-hero h1 span
+{
+  color: #b6b6bc;
+}
+.project-intro
+{
+  max-width: 720px;
+  margin: 30px 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.85;
+}
+.project-meta
+{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: .75rem;
+}
+.project-meta strong
+{
+  display: block;
+  margin-bottom: 4px;
+  color: #e6e4e1;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.project-section
+{
+  padding-block: clamp(68px, 9vw, 112px);
+}
+.project-section.alt
+{
+  background: var(--panel);
+}
+.section-label
+{
+  margin: 0 0 18px;
+  color: #db908a;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.project-section h2
+{
+  max-width: 760px;
+  margin: 0 0 24px;
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1.08 var(--display);
+  letter-spacing: -.05em;
+}
+.project-section p
+{
+  max-width: 760px;
+  color: var(--muted);
+}
+.project-columns
+{
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+  gap: clamp(32px, 7vw, 90px);
+  align-items: start;
+}
+.project-facts
+{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.project-facts li
+{
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.project-facts strong
+{
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+/* GALERIES : grille commune, présentation des images libre par défaut.
+   Ajouter .surface-light / .surface-dark uniquement si le contraste le demande.
+   Les images gardent toujours leurs proportions ; aucune légende n'est obligatoire. */
+.project-gallery
+{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+  margin-top: 34px;
+  align-items: start;
+}
+.gallery-item
+{
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+}
+.gallery-item img
+{
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+.gallery-item figcaption
+{
+  margin-top: 12px;
+  color: var(--subtle);
+  font-size: .75rem;
+  line-height: 1.55;
+}
+.gallery-item figcaption strong
+{
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Surfaces optionnelles : seulement pour garantir le contraste d'un visuel détouré. */
+.gallery-item.surface-light
+{
+  padding: clamp(14px, 2vw, 24px);
+  background: #efeee9;
+}
+.gallery-item.surface-light figcaption
+{
+  color: #666a73;
+}
+.gallery-item.surface-light figcaption strong
+{
+  color: #242733;
+}
+.gallery-item.surface-dark
+{
+  padding: clamp(14px, 2vw, 24px);
+  background: #080b13;
+}
+.gallery-item.surface-brand
+{
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--project-surface, var(--panel));
+}
+.gallery-item.wide,
+.gallery-item.featured
+{
+  grid-column: 1 / -1;
+}
+.gallery-subtitle
+{
+  margin: 44px 0 0;
+  color: var(--ink);
+  font: 650 clamp(1.2rem, 2vw, 1.55rem)/1.2 var(--display);
+  letter-spacing: -.035em;
+}
+.gallery-intro
+{
+  margin-top: 12px;
+}
+/* FinCap : la proposition retenue domine ; les pistes explorées restent secondaires. */
+.fincap-gallery
+{
+  grid-template-columns: 1fr;
+}
+.fincap-gallery .featured
+{
+  grid-column: auto;
+}
+.fincap-primary img
+{
+  max-width: 82%;
+  max-height: 390px;
+}
+.fincap-light-version img
+{
+  max-width: 90%;
+  max-height: 260px;
+}
+.concept-gallery
+{
+  max-height: 390px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* Albany : signature principale puis déclinaisons ; surfaces claires pour les logos détourés. */
+.albany-gallery
+{
+  grid-template-columns: 1fr;
+}
+.albany-primary img
+{
+  max-width: 72%;
+  max-height: 300px;
+}
+.variant-gallery
+{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.variant-gallery .variant img
+{
+  max-height: 250px;
+}
+/* CEPG : galerie de déclinaisons et applications sans imposer un cadre uniforme. */
+.cepg-gallery
+{
+  grid-template-columns: 1fr;
+}
+.cepg-primary img
+{
+  max-width: 82%;
+  max-height: 340px;
+}
+.applications-gallery
+{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.applications-gallery .poster img
+{
+  max-height: 560px;
+}
+/* Forum : comparaison avant/après avec une présentation strictement équivalente. */
+.comparison-gallery
+{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.comparison-item
+{
+  min-height: 310px;
+  align-items: center;
+}
+.comparison-item img
+{
+  width: 100%;
+  max-width: 76%;
+  height: 245px;
+  object-fit: contain;
+}
+.image-label
+{
+  align-self: flex-start;
+  margin-bottom: 12px;
+  color: #9ca3af;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.comparison-item.is-current .image-label
+{
+  color: #e3a19b;
+}
+.forum-supports
+{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.forum-supports img
+{
+  max-height: 500px;
+}
+.project-note
+{
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--subtle) !important;
+  font-size: .78rem;
+}
+.project-cta
+{
+  padding: 70px 0;
+  background: #e8e6e0;
+  color: #171923;
+}
+.project-cta-inner
+{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+.project-cta h2
+{
+  max-width: 640px;
+  margin: 0;
+  font: 700 clamp(1.8rem, 4vw, 3rem)/1.1 var(--display);
+  letter-spacing: -.05em;
+}
+.project-cta a
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+.project-cta a:hover
+{
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+.project-footer
+{
+  padding: 24px 0;
+  color: var(--subtle);
+  font-size: .72rem;
+}
+.project-footer-inner
+{
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+@media (max-width: 700px)
+{
+  .project-nav
+  {
+    min-height: 72px;
+  }
+  .project-brand img
+  {
+    width: 118px;
+  }
+  .project-columns
+  {
+    grid-template-columns: 1fr;
+  }
+  .project-gallery,
+  .fincap-gallery,
+  .variant-gallery,
+  .applications-gallery,
+  .comparison-gallery,
+  .forum-supports
+  {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item.wide,
+  .gallery-item.featured,
+  .fincap-gallery .featured
+  {
+    grid-column: auto;
+  }
+  .fincap-primary img,
+  .albany-primary img,
+  .cepg-primary img
+  {
+    max-width: 92%;
+  }
+  .comparison-item img
+  {
+    height: 210px;
+  }
+  .applications-gallery .poster img
+  {
+    max-height: 620px;
+  }
+  .project-cta-inner
+  {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .project-footer-inner
+  {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce)
+{
+  *, *::before, *::after
+  {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
